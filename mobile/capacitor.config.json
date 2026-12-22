@@ -3,7 +3,7 @@
   "appName": "nanoship",
   "webDir": "www",
   "server": {
-    "url": "https://YOUR-DOMAIN.com/app/",
+    "url": "https://nanoship.onrender.com/app/",
     "cleartext": false
   },
   "android": {
