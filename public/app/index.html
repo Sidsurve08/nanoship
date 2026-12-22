@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>nanoship</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient-bg"></div>
+  <div id="termsGate" class="gate-overlay" style="display:none;">
+    <div class="gate-box">
+      <div class="brand grad-text" style="margin-bottom:8px;">nanoship</div>
+      <h2 style="margin-bottom:8px;">18+ Terms & Privacy</h2>
+      <p style="font-size:0.86rem;color:var(--muted);line-height:1.5;margin-bottom:14px;">
+        nanoship is strictly for adults 18+. No nudity, harassment, hate speech, or targeting anyone. You are in control of your profile and can delete your account anytime.
+      </p>
+      <label class="check-row"><input type="checkbox" class="tchk" /> <span>I am 18 years or older.</span></label>
+      <label class="check-row"><input type="checkbox" class="tchk" /> <span>I will follow the community & content rules.</span></label>
+      <label class="check-row"><input type="checkbox" class="tchk" /> <span>I accept the Terms of Use and Privacy Policy.</span></label>
+      <label class="check-row"><input type="checkbox" class="tchk" /> <span>I will meet in public places first and report abuse.</span></label>
+      <button class="grad-btn" id="acceptTermsBtn" style="width:100%;margin-top:12px;" disabled>Enter nanoship</button>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand grad-text">nanoship</div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button class="theme-toggle" id="appThemeBtn">☀️</button>
+        <button class="ghost-btn" style="padding:6px 12px;" id="activityBtn">♥</button>
+      </div>
+    </header>
+
+    <main id="appView" style="flex:1;"></main>
+
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-tab="home"><span>🏠</span><span>Home</span></button>
+      <button class="nav-btn" data-tab="discover"><span>✨</span><span>Discover</span></button>
+      <button class="nav-btn plus" data-tab="post">+</button>
+      <button class="nav-btn" data-tab="chat"><span>💬</span><span>Chat</span></button>
+      <button class="nav-btn" data-tab="profile"><span>👤</span><span>Profile</span></button>
+    </nav>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

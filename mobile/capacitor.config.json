@@ -1,0 +1,12 @@
+{
+  "appId": "com.nanoship.app",
+  "appName": "nanoship",
+  "webDir": "www",
+  "server": {
+    "url": "https://YOUR-DOMAIN.com/app/",
+    "cleartext": false
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}

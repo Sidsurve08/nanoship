@@ -1,0 +1,19 @@
+{
+  "name": "nanoship",
+  "version": "1.0.0",
+  "description": "nanoship - Follow. Follow back. Then talk.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "better-sqlite3": "^11.0.0",
+    "cookie-parser": "^1.4.6",
+    "multer": "^1.4.5-lts.1",
+    "livekit-server-sdk": "^2.6.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
