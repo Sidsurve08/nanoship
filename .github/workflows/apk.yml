@@ -7,8 +7,7 @@ on:
       - 'v*'
 
 permissions:
-    contents: write
-
+  contents: write
 
 jobs:
   build-android:

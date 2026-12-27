@@ -1,7 +1,7 @@
 {
   "name": "nanoship",
-  "version": "1.0.0",
-  "description": "nanoship - Follow. Follow back. Then talk.",
+  "version": "1.0.4",
+  "description": "Nanoship - Follow. Follow back. Then talk.",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"

@@ -1,6 +1,6 @@
 {
   "appId": "com.nanoship.app",
-  "appName": "nanoship",
+  "appName": "Nanoship",
   "webDir": "www",
   "server": {
     "url": "https://nanoship.onrender.com/app/",

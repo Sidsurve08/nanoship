@@ -41,7 +41,7 @@ CREATE TABLE IF NOT EXISTS profiles (
   interested_in TEXT DEFAULT 'women,men,non-binary',
   city TEXT DEFAULT '',
   bio TEXT DEFAULT '',
-  color TEXT DEFAULT 'grad-sunset',
+  color TEXT DEFAULT 'tile-sand',
   is_private INTEGER DEFAULT 0,
   fresh_start INTEGER DEFAULT 0,
   avatar TEXT
@@ -65,7 +65,7 @@ CREATE TABLE IF NOT EXISTS posts (
   user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   text TEXT,
   caption TEXT,
-  color TEXT DEFAULT 'grad-ocean',
+  color TEXT DEFAULT 'tile-sand',
   media_file TEXT,
   created_at TEXT DEFAULT CURRENT_TIMESTAMP
 );
@@ -240,7 +240,7 @@ app.put('/api/me', requireAuth, (req, res) => {
     return res.status(400).json({ error: 'Username must be 3-20 alphanumeric/dot/underscore chars' });
   }
   if (dob && !isAdult(dob)) {
-    return res.status(403).json({ error: 'nanoship is strictly for adults 18+' });
+    return res.status(403).json({ error: 'Nanoship is strictly for adults 18+' });
   }
   db.prepare(`
     INSERT INTO profiles (user_id, username, name, dob, gender, interested_in, city, bio, color, is_private, fresh_start)
@@ -253,7 +253,7 @@ app.put('/api/me', requireAuth, (req, res) => {
     req.user.id, username.toLowerCase(), (name || username).slice(0, 40),
     dob || '2000-01-01', gender || 'other',
     interested_in || 'women,men,non-binary', (city || '').slice(0, 40),
-    (bio || '').slice(0, 150), color || 'grad-sunset',
+    (bio || '').slice(0, 150), color || 'tile-sand',
     is_private ? 1 : 0, fresh_start ? 1 : 0
   );
   res.json({ ok: true });
@@ -299,7 +299,7 @@ app.post('/api/posts', requireAuth, (req, res) => {
   const { text, caption, color } = req.body || {};
   if (!text && !caption) return res.status(400).json({ error: 'Post cannot be empty' });
   const info = db.prepare('INSERT INTO posts (user_id, text, caption, color) VALUES (?, ?, ?, ?)').run(
-    req.user.id, (text || '').slice(0, 220), (caption || '').slice(0, 220), color || 'grad-sunset'
+    req.user.id, (text || '').slice(0, 220), (caption || '').slice(0, 220), color || 'tile-sand'
   );
   res.json({ ok: true, id: info.lastInsertRowid });
 });
@@ -370,5 +370,5 @@ app.use((err, req, res, next) => {
 });
 
 app.listen(PORT, '0.0.0.0', () => {
-  console.log(`nanoship running on http://0.0.0.0:${PORT}`);
+  console.log(`Nanoship running on http://0.0.0.0:${PORT}`);
 });
